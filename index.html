@@ -1,21 +1,153 @@
-  &lt;section id="join"&gt;
-    &lt;div class="wrap"&gt;
-      &lt;h2&gt;Join&lt;/h2&gt;
-      &lt;p class="sub"&gt;HVP is open, honest and community-driven. Follow the build, suggest ideas, and try the challenge with others.&lt;/p&gt;
-      &lt;p style="text-align:center;"&gt;
-        &lt;a class="btn" href="https://github.com/cloudapl-github/human-value-project"&gt;Follow the project on GitHub&lt;/a&gt;
-      &lt;/p&gt;
-      &lt;div class="note" role="note"&gt;
-        &lt;strong&gt;An honest note:&lt;/strong&gt; HVP is an early prototype. Accounts and community posting are not live yet - this page is a preview of the direction we are building toward.
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;meta name="description" content="Human Value Project (HVP) is a human-centred social platform, built first in India with global access. Social media should help us grow together."&gt;
+&lt;title&gt;Human Value Project - Social media should help us grow together.&lt;/title&gt;
+&lt;style&gt;
+:root{--cream:#faf7f0;--cream2:#f1ece0;--forest:#1b4332;--forest2:#2d6a4f;--forest3:#40916c;--ink:#22312b;--muted:#5a6b62;--card:#fff;--line:#dcd5c4;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;line-height:1.65;font-size:1.05rem;}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem;}
+header.site{position:sticky;top:0;z-index:20;background:var(--forest);box-shadow:0 2px 10px rgba(20,53,42,.25);}
+.nav-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.9rem 0;}
+.brand{color:var(--cream);text-decoration:none;font-weight:700;letter-spacing:.07em;font-size:1.05rem;}
+nav ul{display:flex;list-style:none;gap:.4rem;flex-wrap:wrap;}
+nav a{color:var(--cream);text-decoration:none;padding:.35rem .75rem;border-radius:999px;font-size:.98rem;}
+nav a:hover,nav a:focus{background:rgba(255,255,255,.16);text-decoration:underline;}
+.hero{padding:4.5rem 0 3.5rem;text-align:center;background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%);}
+.kicker{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:700;color:var(--forest2);}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--forest);margin:.8rem auto 1.1rem;max-width:22ch;}
+.lead{max-width:46rem;margin:0 auto;color:var(--muted);font-size:1.12rem;}
+.btn{display:inline-block;margin-top:1.8rem;padding:.8rem 1.9rem;background:var(--forest);color:var(--cream);text-decoration:none;border-radius:999px;font-weight:600;border:2px solid var(--forest);}
+.btn:hover,.btn:focus{background:#14352a;color:#fff;}
+section{padding:3.5rem 0;}
+section h2{color:var(--forest);font-size:clamp(1.5rem,3.5vw,2.1rem);text-align:center;margin-bottom:.6rem;}
+.sub{text-align:center;color:var(--muted);max-width:44rem;margin:0 auto 2.2rem;}
+.alt{background:var(--cream2);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.6rem 1.4rem;box-shadow:0 3px 12px rgba(27,67,50,.07);border-top:5px solid var(--forest2);}
+.card.b{border-top-color:#40916c;}
+.card.c{border-top-color:#52b788;}
+.card.d{border-top-color:#1b4332;}
+.card .num{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--forest2);font-weight:700;margin-bottom:.5rem;}
+.card h3{color:var(--forest);font-size:1.35rem;margin-bottom:.5rem;}
+.card p{color:var(--muted);font-size:.98rem;}
+blockquote.manifesto{max-width:46rem;margin:0 auto;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:clamp(1.25rem,3vw,1.7rem);color:var(--forest);line-height:1.5;}
+ul.principles{list-style:none;max-width:48rem;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.9rem;}
+ul.principles li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--forest2);border-radius:10px;padding:.85rem 1.1rem;}
+ul.principles li strong{color:var(--forest);}
+ol.challenge{max-width:44rem;margin:0 auto;list-style:none;counter-reset:day;display:grid;gap:.7rem;}
+ol.challenge li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem .9rem 5.2rem;position:relative;counter-increment:day;}
+ol.challenge li::before{content:"Day " counter(day);position:absolute;left:.9rem;top:50%;transform:translateY(-50%);background:var(--forest);color:var(--cream);font-size:.7rem;font-weight:700;padding:.25rem .45rem;border-radius:6px;}
+.note{max-width:46rem;margin:2rem auto 0;background:var(--cream2);border:1px dashed var(--forest2);border-radius:12px;padding:1.2rem 1.4rem;text-align:center;font-size:.98rem;}
+.note strong{color:var(--forest);}
+footer.site{background:#14352a;color:var(--cream);text-align:center;padding:2rem 1rem;font-size:.92rem;}
+footer.site p+p{margin-top:.4rem;opacity:.85;}
+@media (max-width:640px){.nav-row{justify-content:center;text-align:center;}.hero{padding:3rem 0 2.5rem;}section{padding:2.5rem 0;}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class="site"&gt;
+&lt;div class="wrap nav-row"&gt;
+&lt;a class="brand" href="#top"&gt;HUMAN VALUE PROJECT&lt;/a&gt;
+&lt;nav aria-label="Primary"&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="#discover"&gt;Discover&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#purpose"&gt;Our purpose&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="#join"&gt;Join&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/nav&gt;
+&lt;/div&gt;
+&lt;/header&gt;
+&lt;main id="top"&gt;
+&lt;section class="hero"&gt;
+&lt;div class="wrap"&gt;
+&lt;p class="kicker"&gt;Human Value Project - HVP&lt;/p&gt;
+&lt;h1&gt;Social media should help us grow together.&lt;/h1&gt;
+&lt;p class="lead"&gt;HVP is a human-centred social platform, built first in India and open to the world. It puts personal growth, real relationships and honest expression ahead of likes, trends and engagement metrics.&lt;/p&gt;
+&lt;a class="btn" href="#join"&gt;Join the movement&lt;/a&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id="discover" class="alt"&gt;
+&lt;div class="wrap"&gt;
+&lt;h2&gt;Discover&lt;/h2&gt;
+&lt;p class="sub"&gt;Four pillars describe the social space HVP is building. Each one answers a simple question: does this help people grow?&lt;/p&gt;
+&lt;div class="grid"&gt;
+&lt;article class="card"&gt;
+&lt;span class="num"&gt;Pillar 1&lt;/span&gt;
+&lt;h3&gt;Learn&lt;/h3&gt;
+&lt;p&gt;Share knowledge, skills and honest lessons. Teaching what you know is how a community actually grows.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="card b"&gt;
+&lt;span class="num"&gt;Pillar 2&lt;/span&gt;
+&lt;h3&gt;Connect&lt;/h3&gt;
+&lt;p&gt;Build relationships grounded in trust and mutual support, not follower counts or fleeting attention.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="card c"&gt;
+&lt;span class="num"&gt;Pillar 3&lt;/span&gt;
+&lt;h3&gt;Express&lt;/h3&gt;
+&lt;p&gt;Speak and create freely - writing, art, ideas and lived experience - without algorithmic pressure.&lt;/p&gt;
+&lt;/article&gt;
+&lt;article class="card d"&gt;
+&lt;span class="num"&gt;Pillar 4&lt;/span&gt;
+&lt;h3&gt;Contribute&lt;/h3&gt;
+&lt;p&gt;Give time, skills and kindness back to others. Contribution turns a network into a community.&lt;/p&gt;
+&lt;/article&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id="purpose"&gt;
+&lt;div class="wrap"&gt;
+&lt;h2&gt;Our purpose&lt;/h2&gt;
+&lt;blockquote class="manifesto"&gt;The value of a social network should be measured by what people make possible for one another.&lt;/blockquote&gt;
+&lt;p class="sub" style="margin-top:2rem;"&gt;Six principles guide every design decision in HVP.&lt;/p&gt;
+&lt;ul class="principles"&gt;
+&lt;li&gt;&lt;strong&gt;Knowledge&lt;/strong&gt; over popularity&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Character&lt;/strong&gt; over appearance&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Skills&lt;/strong&gt; over show-off&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Truth&lt;/strong&gt; over trends&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Relationships&lt;/strong&gt; over digital validation&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Humanity&lt;/strong&gt; over technology&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class="alt"&gt;
+&lt;div class="wrap"&gt;
+&lt;h2&gt;The 7-Day Community Challenge&lt;/h2&gt;
+&lt;p class="sub"&gt;A small, doable journey to practise HVP values - one day at a time, anywhere in the world.&lt;/p&gt;
+&lt;ol class="challenge"&gt;
+&lt;li&gt;Learn something new, then teach one thing to someone else.&lt;/li&gt;
+&lt;li&gt;Reconnect with a friend or family member you lost touch with.&lt;/li&gt;
+&lt;li&gt;Express genuine gratitude to someone who helped you grow.&lt;/li&gt;
+&lt;li&gt;Share a skill, resource or idea that truly helps others.&lt;/li&gt;
+&lt;li&gt;Do one small act of kindness in your community, online or offline.&lt;/li&gt;
+&lt;li&gt;Speak truthfully and kindly, and notice what changes around you.&lt;/li&gt;
+&lt;li&gt;Reflect: write down what people made possible for one another this week.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;section id="join"&gt;
+&lt;div class="wrap"&gt;
+&lt;h2&gt;Join&lt;/h2&gt;
+&lt;p class="sub"&gt;HVP is open, honest and community-driven. Follow the build, suggest ideas, and try the challenge with others.&lt;/p&gt;
+&lt;p style="text-align:center;"&gt;
+&lt;a class="btn" href="https://github.com/cloudapl-github/human-value-project"&gt;Follow the project on GitHub&lt;/a&gt;
+&lt;/p&gt;
+&lt;div class="note" role="note"&gt;
+&lt;strong&gt;An honest note:&lt;/strong&gt; HVP is an early prototype. Accounts and community posting are not live yet - this page is a preview of the direction we are building toward.
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
 &lt;/main&gt;
 &lt;footer class="site"&gt;
-  &lt;div class="wrap"&gt;
-    &lt;p&gt;&lt;strong&gt;Human Value Project&lt;/strong&gt; - human-centred, community first, India first with global access.&lt;/p&gt;
-    &lt;p&gt;Social media should help us grow together.&lt;/p&gt;
-  &lt;/div&gt;
+&lt;div class="wrap"&gt;
+&lt;p&gt;&lt;strong&gt;Human Value Project&lt;/strong&gt; - human-centred, community first, India first with global access.&lt;/p&gt;
+&lt;p&gt;Social media should help us grow together.&lt;/p&gt;
+&lt;/div&gt;
 &lt;/footer&gt;
 &lt;/body&gt;
 &lt;/html&gt;
