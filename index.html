@@ -1,0 +1,434 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;HUMAN VALUE PROJECT&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #FDF8F3;
+            color: #1B4332;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #2D6A4F 0%, #1B4332 100%);
+            color: #FDF8F3;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(27, 67, 50, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .headline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            font-style: italic;
+            opacity: 0.95;
+        }
+        
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(27, 67, 50, 0.08);
+        }
+        
+        h2 {
+            color: #2D6A4F;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #52B788;
+            padding-bottom: 10px;
+        }
+        
+        .mission {
+            font-size: 1.1rem;
+            color: #405D52;
+            text-align: center;
+            padding: 20px;
+            background: #F0F7F4;
+            border-radius: 8px;
+            border-left: 4px solid #2D6A4F;
+        }
+        
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .principle {
+            background: #F0F7F4;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2D6A4F;
+            transition: transform 0.2s ease;
+        }
+        
+        .principle:hover {
+            transform: translateX(5px);
+        }
+        
+        .principle-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #2D6A4F;
+            color: #FDF8F3;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .principle-text {
+            font-weight: 600;
+            color: #1B4332;
+            font-size: 1.1rem;
+        }
+        
+        .challenge-section {
+            background: linear-gradient(135deg, #F0F7F4 0%, #E8F5E9 100%);
+        }
+        
+        .progress-display {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2D6A4F;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(27, 67, 50, 0.1);
+        }
+        
+        .challenge-day {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        
+        .challenge-day:hover {
+            border-color: #52B788;
+            transform: translateX(5px);
+        }
+        
+        .challenge-day input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            cursor: pointer;
+            accent-color: #2D6A4F;
+        }
+        
+        .challenge-day label {
+            cursor: pointer;
+            flex: 1;
+            font-weight: 500;
+            color: #1B4332;
+        }
+        
+        .challenge-day.completed {
+            background: #E8F5E9;
+            opacity: 0.8;
+        }
+        
+        .challenge-day.completed label {
+            text-decoration: line-through;
+            color: #52B788;
+        }
+        
+        .reflection-section textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #D0E7DD;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #1B4332;
+            resize: vertical;
+            transition: border-color 0.2s ease;
+        }
+        
+        .reflection-section textarea:focus {
+            outline: none;
+            border-color: #2D6A4F;
+        }
+        
+        .privacy-note {
+            margin-top: 15px;
+            padding: 15px;
+            background: #FFF3CD;
+            border-left: 4px solid #FFC107;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+        
+        .save-indicator {
+            display: inline-block;
+            margin-left: 10px;
+            color: #2D6A4F;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .save-indicator.visible {
+            opacity: 1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #405D52;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .headline {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .principles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 20px;
+            }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;header&gt;
+            &lt;h1&gt;HUMAN VALUE PROJECT&lt;/h1&gt;
+            &lt;p class="headline"&gt;Make knowledge matter. Make humanity stronger.&lt;/p&gt;
+        &lt;/header&gt;
+        
+        &lt;section class="mission-section"&gt;
+            &lt;h2&gt;Our Mission&lt;/h2&gt;
+            &lt;p class="mission"&gt;
+                To create a world where knowledge serves humanity, where truth guides our actions, 
+                and where every person's dignity is honored. We believe in building a future where 
+                skills empower people, communities thrive over competition, and technology enhances 
+                rather than diminishes our shared humanity.
+            &lt;/p&gt;
+        &lt;/section&gt;
+        
+        &lt;section class="principles-section"&gt;
+            &lt;h2&gt;Six Core Principles&lt;/h2&gt;
+            &lt;div class="principles-grid"&gt;
+                &lt;div class="principle"&gt;
+                    &lt;span class="principle-number"&gt;1&lt;/span&gt;
+                    &lt;span class="principle-text"&gt;Knowledge over popularity&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="principle"&gt;
+                    &lt;span class="principle-number"&gt;2&lt;/span&gt;
+                    &lt;span class="principle-text"&gt;Truth over trends&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="principle"&gt;
+                    &lt;span class="principle-number"&gt;3&lt;/span&gt;
+                    &lt;span class="principle-text"&gt;Skills over show&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="principle"&gt;
+                    &lt;span class="principle-number"&gt;4&lt;/span&gt;
+                    &lt;span class="principle-text"&gt;People over metrics&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="principle"&gt;
+                    &lt;span class="principle-number"&gt;5&lt;/span&gt;
+                    &lt;span class="principle-text"&gt;Action over applause&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="principle"&gt;
+                    &lt;span class="principle-number"&gt;6&lt;/span&gt;
+                    &lt;span class="principle-text"&gt;Humanity over technology&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/div>
+        &lt;/section&gt;
+        
+        &lt;section class="challenge-section"&gt;
+            &lt;h2&gt;7-Day "Reconnect with Humanity" Challenge&lt;/h2&gt;
+            &lt;div class="progress-display"&gt;
+                Progress: &lt;span id="progress-count"&gt;0&lt;/span&gt; of 7 days completed
+            &lt;/div&gt;
+            &lt;div class="challenge-days"&gt;
+                &lt;div class="challenge-day" data-day="1"&gt;
+                    &lt;input type="checkbox" id="day1" class="challenge-checkbox"&gt;
+                    &lt;label for="day1"&gt;Day 1: Have a meaningful conversation with someone you haven't spoken to in a while&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="challenge-day" data-day="2"&gt;
+                    &lt;input type="checkbox" id="day2" class="challenge-checkbox"&gt;
+                    &lt;label for="day2"&gt;Day 2: Do something kind for a stranger without expecting anything in return&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="challenge-day" data-day="3"&gt;
+                    &lt;input type="checkbox" id="day3" class="challenge-checkbox"&gt;
+                    &lt;label for="day3"&gt;Day 3: Spend 30 minutes learning something new that challenges your perspective&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="challenge-day" data-day="4"&gt;
+                    &lt;input type="checkbox" id="day4" class="challenge-checkbox"&gt;
+                    &lt;label for="day4"&gt;Day 4: Put away your devices for a full day and be present with people around you&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="challenge-day" data-day="5"&gt;
+                    &lt;input type="checkbox" id="day5" class="challenge-checkbox"&gt;
+                    &lt;label for="day5"&gt;Day 5: Volunteer your time or skills to help someone in your community&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="challenge-day" data-day="6"&gt;
+                    &lt;input type="checkbox" id="day6" class="challenge-checkbox"&gt;
+                    &lt;label for="day6"&gt;Day 6: Share knowledge or a skill you have with someone who could benefit&lt;/label&gt;
+                &lt;/div&gt;
+                &lt;div class="challenge-day" data-day="7"&gt;
+                    &lt;input type="checkbox" id="day7" class="challenge-checkbox"&gt;
+                    &lt;label for="day7"&gt;Day 7: Reflect on the week and commit to one ongoing practice that honors humanity&lt;/label&gt;
+                &lt;/div&gt;
+            &lt;/div>
+        &lt;/section&gt;
+        
+        &lt;section class="reflection-section"&gt;
+            &lt;h2&gt;Personal Reflection &lt;span class="save-indicator" id="save-indicator"&gt;✓ Saved&lt;/span&gt;&lt;/h2&gt;
+            &lt;textarea id="reflection-text" placeholder="Write your thoughts, insights, and reflections here. This space is yours alone."&gt;&lt;/textarea&gt;
+            &lt;div class="privacy-note"&gt;
+                &lt;strong&gt;Privacy Note:&lt;/strong&gt; Your reflection is saved locally in this browser only. 
+                No data is sent to any server. Your thoughts remain private and are stored securely 
+                on your device. Clearing your browser data will remove this information.
+            &lt;/div>
+        &lt;/section&gt;
+        
+        &lt;footer&gt;
+            &lt;p&gt;HUMAN VALUE PROJECT &amp;copy; 2024 | Made with purpose, not for metrics&lt;/p&gt;
+        &lt;/footer&gt;
+    &lt;/div&gt;
+    
+    &lt;script&gt;
+        // Challenge progress management
+        const checkboxes = document.querySelectorAll('.challenge-checkbox');
+        const progressCount = document.getElementById('progress-count');
+        const STORAGE_KEY = 'human-value-challenge';
+        
+        // Load saved progress
+        function loadProgress() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const progress = JSON.parse(saved);
+                checkboxes.forEach(checkbox =&gt; {
+                    const dayNum = checkbox.id.replace('day', '');
+                    if (progress[dayNum]) {
+                        checkbox.checked = true;
+                        checkbox.closest('.challenge-day').classList.add('completed');
+                    }
+                });
+                updateProgress();
+            }
+        }
+        
+        // Save progress
+        function saveProgress() {
+            const progress = {};
+            checkboxes.forEach(checkbox =&gt; {
+                const dayNum = checkbox.id.replace('day', '');
+                progress[dayNum] = checkbox.checked;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        }
+        
+        // Update progress display
+        function updateProgress() {
+            const checked = Array.from(checkboxes).filter(cb =&gt; cb.checked).length;
+            progressCount.textContent = checked;
+        }
+        
+        // Add event listeners to checkboxes
+ checkboxes.forEach(checkbox =&gt; {
+            checkbox.addEventListener('change', function() {
+                const dayElement = this.closest('.challenge-day');
+                if (this.checked) {
+                    dayElement.classList.add('completed');
+                } else {
+                    dayElement.classList.remove('completed');
+                }
+                saveProgress();
+                updateProgress();
+            });
+        });
+        
+        // Reflection text management
+        const reflectionText = document.getElementById('reflection-text');
+        const saveIndicator = document.getElementById('save-indicator');
+        const REFLECTION_KEY = 'human-value-reflection';
+        let saveTimeout;
+        
+        // Load saved reflection
+        function loadReflection() {
+            const saved = localStorage.getItem(REFLECTION_KEY);
+            if (saved) {
+                reflectionText.value = saved;
+            }
+        }
+        
+        // Save reflection with debounce
+        function saveReflection() {
+            clearTimeout(saveTimeout);
+ saveTimeout = setTimeout(() =&gt; {
+                localStorage.setItem(REFLECTION_KEY, reflectionText.value);
+                showSaveIndicator();
+            }, 500);
+        }
+        
+        // Show save indicator
+        function showSaveIndicator() {
+            saveIndicator.classList.add('visible');
+ setTimeout(() =&gt; {
+                saveIndicator.classList.remove('visible');
+            }, 2000);
+        }
+        
+        // Add event listener to reflection textarea
+        reflectionText.addEventListener('input', saveReflection);
+        
+        // Initialize
+        loadProgress();
+        loadReflection();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
